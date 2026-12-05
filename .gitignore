@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+backups/
+charts/
+reports/
+nq_1m.csv
+nq_1m_backup.csv
+orb_results.csv

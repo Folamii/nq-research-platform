@@ -1,0 +1,1 @@
+print("NQ research platform: online")
