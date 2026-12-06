@@ -36,7 +36,7 @@ main { max-width: 980px; margin: 0 auto; padding: 18px; }
 section { background: white; border-radius: 10px; padding: 16px 20px; margin-bottom: 18px;
           box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
 h2 { margin-top: 0; font-size: 17px; }
-.cards { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 12px 0; }
 .card { flex: 1 1 130px; background: #f4f5f7; border-radius: 8px; padding: 10px 12px; }
 .label { font-size: 12px; color: #6b7280; }
 .value { font-size: 20px; font-weight: 600; margin-top: 2px; }
