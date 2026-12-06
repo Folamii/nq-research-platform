@@ -42,7 +42,12 @@ broker's OWN site and write the date you checked. Third-party numbers can be sta
 - API supports stocks, options, and futures.
 - The simulator API is only for customers with a funded account.
 - CHECK: funding minimum, commissions, data fees, futures permissions.
-
+- Platform software is free with an active brokerage account ($99.99/month without one).
+- Service-fee page shows margin/risk liquidation $75 and broker-assisted trade $25 under
+  EQUITIES accounts. CHECK whether futures has its own versions of these.
+- Inactivity fee ($10/month) applies unless minimum activity is met. CHECK the activity
+  threshold: hover the "?" next to "Inactivity fee" on the pricing page.
+  
 ### Tradovate (NinjaTrader group)
 - Free simulated trading is included in all plans; a demo API environment exists.
 - Third parties report: live API needs an API Access add-on (about $25/month), a
