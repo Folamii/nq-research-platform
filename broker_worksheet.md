@@ -1,0 +1,74 @@
+# Broker evaluation worksheet (started 2026-12-06)
+
+Purpose: decide where paper trading, and much later any automation, could happen.
+Nothing here needs to be opened or funded today.
+Facts below come from public pages read on 2026-12-06. Confirm each one on the
+broker's OWN site and write the date you checked. Third-party numbers can be stale.
+
+## Must-haves
+
+1. Trades NQ or micro NQ (MNQ) futures
+2. An API I can call from Python
+3. A simulator that works through the API
+4. Real-time data fee per month: ______
+5. Money needed up front (funding minimum): ______
+6. API and other monthly fees: ______
+7. Anything that blocks me (account type limits, eligibility): ______
+
+## Candidates
+
+### Robinhood
+- Futures: NQ and MNQ are offered (multipliers 20 and 2).
+- API: an external-agent connection exists. The tools I saw cover account, watchlist,
+  market data, equities, options, and crypto. Futures were not listed.
+  The agent trades only in a separate, dedicated account funded with its own deposits.
+- Paper trading: none seen.
+- Verdict for now: not a fit for NQ automation. Re-check if futures tools are added.
+
+### Fidelity
+- No public retail API, per a third-party article. Unofficial tools exist but are not
+  sanctioned; avoid them.
+- Verdict for now: not a fit.
+
+### Interactive Brokers (IBKR)
+- API requires a funded, opened IBKR Pro account.
+- Paper account is opened from Account Management after the live account is approved
+  and funded.
+- The API talks to Trader Workstation or IB Gateway, which must be running on my PC.
+- CHECK: futures permissions for NQ/MNQ, CME real-time data fee per month,
+  funding minimum, commissions.
+
+### TradeStation
+- API supports stocks, options, and futures.
+- The simulator API is only for customers with a funded account.
+- CHECK: funding minimum, commissions, data fees, futures permissions.
+
+### Tradovate (NinjaTrader group)
+- Free simulated trading is included in all plans; a demo API environment exists.
+- Third parties report: live API needs an API Access add-on (about $25/month), a
+  $1,000 minimum balance, and a separate CME license that can cost hundreds per month.
+  Prop-firm accounts cannot use the API.
+- CHECK all of these on Tradovate's own "API Access" article.
+
+## Comparison (fill in from each broker's own pages)
+
+| Question                      | IBKR | TradeStation | Tradovate |
+|-------------------------------|------|--------------|-----------|
+| Trades NQ and MNQ?            |      |              |           |
+| Python-friendly API?          |      |              |           |
+| Simulator works via API?      |      |              |           |
+| Funding needed for sim/API?   |      |              |           |
+| Monthly API fee               |      |              |           |
+| Monthly real-time data fee    |      |              |           |
+| Date checked                  |      |              |           |
+
+## Decision rules (written before I look at any new results)
+
+1. I do not open or fund any account just to get paper trading until the forward test
+   has at least ____ trades (suggested: 50) and is not clearly losing after costs.
+2. First stage is ALERT-ONLY: the script tells me what the frozen rules say, and I
+   decide by hand. No API needed.
+3. Paper trading comes before any real money, for at least 4 weeks.
+4. Total monthly cost of data, API, and platform must be an amount I would happily
+   pay even if the strategy never works: ______
+5. No broker gets chosen because of an ad, a promotion, or a sign-up bonus.
