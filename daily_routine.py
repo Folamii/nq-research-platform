@@ -6,7 +6,7 @@ from datetime import datetime
 # Always work from the folder this file lives in, wherever it is started from
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 
-STEPS = ["update_nq.py", "forward_test.py", "data_check.py"]
+STEPS = ["update_nq.py", "forward_test.py", "data_check.py", "dashboard.py"]
 
 os.makedirs("logs", exist_ok=True)
 stamp = datetime.now().strftime("%Y-%m-%d_%H%M")
