@@ -1,6 +1,7 @@
 import pandas as pd
 
 POINT_VALUE = 20
+COMPLETENESS = 0.95    # a window needs at least this share of its one-minute bars
 
 
 def load_bars(path="nq_1m.csv"):
@@ -10,9 +11,28 @@ def load_bars(path="nq_1m.csv"):
     return bars
 
 
+def load_event_dates(path="events.csv"):
+    """Read the list of event days. Returns a set of dates (empty if no file)."""
+    try:
+        events = pd.read_csv(path)
+    except FileNotFoundError:
+        return set()
+    return set(pd.to_datetime(events["date"]).dt.date)
+
+
+def minutes_in_window(start, end):
+    """How many one-minute bars a full window holds (both ends included)."""
+    start_hour, start_minute = start.split(":")
+    end_hour, end_minute = end.split(":")
+    start_total = int(start_hour) * 60 + int(start_minute)
+    end_total = int(end_hour) * 60 + int(end_minute)
+    return end_total - start_total + 1
+
+
 def run_orb(bars, stop_points=50, cost_points=1.0,
             range_start="09:30", range_end="09:59",
-            watch_start="10:00", watch_end="11:00"):
+            watch_start="10:00", watch_end="11:00",
+            require_complete=True):
     """Test the opening range breakout on every day. Returns one row per day."""
     # A stop of None means "no stop": we use a distance too big to ever hit.
     if stop_points is None:
@@ -20,11 +40,30 @@ def run_orb(bars, stop_points=50, cost_points=1.0,
     else:
         stop_distance = stop_points
 
+    # How many bars each window must have to count as complete
+    needed_open = round(minutes_in_window(range_start, range_end) * COMPLETENESS)
+    needed_watch = round(minutes_in_window(watch_start, watch_end) * COMPLETENESS)
+
     results = []
 
     for day, day_bars in bars.groupby(bars.index.date):
         opening = day_bars.between_time(range_start, range_end)
         watch = day_bars.between_time(watch_start, watch_end)
+
+        if opening.empty and watch.empty:
+            continue    # no session in these windows (weekend or holiday)
+
+        # NEW: label mornings with too few bars instead of trading on partial data
+        too_few = len(opening) < needed_open or len(watch) < needed_watch
+        if require_complete and too_few:
+            results.append({
+                "date": day,
+                "side": "incomplete",
+                "entry_time_CT": "",
+                "exit": "",
+                "points": 0.0,
+            })
+            continue
 
         if opening.empty or watch.empty:
             continue
