@@ -11,3 +11,9 @@ H2. Mornings with a positive overnight gap do better than mornings with a negati
 H3. Opening range size and premarket range do not separate winners from losers.
 
 Status of all three: untested.
+
+
+## Rule for judging these (written 2026-12-10)
+
+No conclusion about any hypothesis until each side has at least 20 trades after 2026-12-05.
+The cut values in hypothesis_tracker.py are fixed and are never changed after looking at results.
