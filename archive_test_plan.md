@@ -18,11 +18,11 @@
   BEFORE touching the check period.
 
 ## Pass criteria (decided now)
-1. At least ____ trades in the check period (suggested: 500).
+1. At least 500 trades in the check period (suggested: 500).
 2. Total points positive after costs.
-3. Positive in at least ____ of the calendar years in the check period (suggested: 5 of 7).
+3. Positive in at least 5 of 7 of the calendar years in the check period (suggested: 5 of 7).
 4. Still positive after removing the best 5% of trades.
-5. Average trade at least ____ points after costs (suggested: 5).
+5. Average trade at least 5 points after costs (suggested: 5).
 
 ## If it fails
 The rule is dropped or redesigned. A check period can only be used once, so a redesigned
