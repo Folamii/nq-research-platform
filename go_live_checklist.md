@@ -13,3 +13,9 @@ No real money until ALL of these are true:
 6. The money is money I can afford to lose entirely.
 
 Changing these numbers after seeing results means I am rationalizing.
+
+## Decision by Kennedy, 2026-12-23
+The paper-trading step (item 3) is removed. The new flow is:
+Data -> Signal -> Risk Control -> Human Approval -> Live Execution (live.py).
+live.py does not check items 1 and 3. On this date the strategy had 11 forward trades (-193 points)
+and had passed 0 of the 7 gates.

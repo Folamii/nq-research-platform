@@ -27,3 +27,35 @@
 ## If it fails
 The rule is dropped or redesigned. A check period can only be used once, so a redesigned
 rule can only be judged on the live forward test. I do not re-run until it passes.
+
+## Added 2026-12-23, before buying the archive or seeing any results
+- archive_test.py runs this plan. The rule, dates and pass criteria above are unchanged.
+- Pass or fail uses strict fills: if the stop is touched in the same minute as the entry, it counts as
+  hit, and a jump past the entry or stop price fills at the worse price. backtest.py misses this.
+  The result with the old, easier fills is shown for information only.
+- The program allows the CHECK period to be used once and records it in archive_check_USED.json.
+
+## FINAL EXAM (written 2026-12-23, before any 2020 to 2026 price was bought or opened for it)
+The one-time CHECK now goes to idea 6, "buy the weak close". The opening breakout above lost on 2016 to 2019, so it
+does not get the check. Don't run archive_test.py --check.
+
+**Rule:** exactly as in ideas.md, idea 6, and weak_close_test.py. Nothing was changed after its 2010 to 2019 result.
+**Prices:** official CME prices from Databento, 2020-01-01 to 2026-10-31, without 2026-04-06 to 2026-04-10.
+**Cost:** 1 point per trade. **Run:** python final_exam.py. It can be taken once.
+
+**It must pass all seven:**
+1. At least 150 trades. (Was 500. This rule trades about 32 times a year, so 500 can't be reached in seven years.)
+2. Makes money in total after costs.
+3. Makes money in at least 5 of 7 calendar years.
+4. Still makes money without its best 5% of trades.
+5. Average trade of at least 5 points after costs.
+6. New: score of 1.5 or higher, counting each night held.
+7. New: beats at least 90% of 10,000 tries that hold random nights.
+
+**How fair is this exam?** Worked out beforehand from 2010 to 2019 prices only (marks 2, 3, 4, 6 and 7):
+- If the rule has no real edge, it would still pass about 1 time in 10.
+- If the edge is as strong as before, it would pass only about 5 times in 10. At half strength, about 3 in 10.
+So a pass is good evidence but not proof, and a fail doesn't prove the rule is useless. It is dropped all the same.
+Others have published results for similar rules through 2026, so these years aren't completely unknown.
+
+**If it passes:** practice trading comes next, not real money. **If it fails:** idea 6 is dropped. No second try.

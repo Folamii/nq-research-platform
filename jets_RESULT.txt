@@ -1,0 +1,19 @@
+TEST A, the entry
+QQQ from 1999-03-10 to 2026-12-23: 498 trades, holding 39% of days | $1,000 -> $1,648, 1.8%/yr, drop 58% | just holding $15,784, 10.5%/yr, drop 83% | day held +0.035%, other day +0.066% | at 0.2% cost $781
+SPY from 1993-01-29 to 2026-12-23: 655 trades, holding 40% of days | $1,000 -> $1,156, 0.4%/yr, drop 47% | just holding $30,633, 10.6%/yr, drop 55% | day held +0.017%, other day +0.067% | at 0.2% cost $432
+IWM from 2000-05-26 to 2026-12-23: 497 trades, holding 35% of days | $1,000 -> $514, -2.5%/yr, drop 66% | just holding $8,240, 8.3%/yr, drop 59% | day held -0.012%, other day +0.072% | at 0.2% cost $244
+DIA from 1998-01-20 to 2026-12-23: 534 trades, holding 39% of days | $1,000 -> $1,183, 0.6%/yr, drop 45% | just holding $11,579, 8.9%/yr, drop 52% | day held +0.018%, other day +0.054% | at 0.2% cost $531
+Four together: -0.1%/yr, drop 49%; holding 8.9%/yr, drop 54%
+Lead per day held -0.036%, t -2.63; first half -0.058%, second half -0.019% (split 2010-01-27)
+mark 1 PASS
+mark 2 FAIL
+mark 3 FAIL
+mark 4 FAIL
+mark 5 FAIL
+RESULT: FAILED, 1 of 5
+
+TEST B, zone recovery (closing prices, no costs)
+QQQ: 194 trades, 98% winners, most flips 7, biggest position 594x the first, over 10x in 30 trades; deepest loss while waiting = 1401% of the first position's value, typical win 2.4 zones; longest 91 days; open at end: True
+SPY: 247 trades, 97% winners, most flips 8, biggest position 910x the first, over 10x in 52 trades; deepest loss while waiting = 1001% of the first position's value, typical win 2.6 zones; longest 104 days; open at end: False
+IWM: 181 trades, 100% winners, most flips 10, biggest position 1825x the first, over 10x in 28 trades; deepest loss while waiting = 2811% of the first position's value, typical win 2.6 zones; longest 166 days; open at end: False
+DIA: 217 trades, 98% winners, most flips 11, biggest position 25288x the first, over 10x in 29 trades; deepest loss while waiting = 35862% of the first position's value, typical win 2.4 zones; longest 92 days; open at end: False

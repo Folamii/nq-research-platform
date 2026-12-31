@@ -12,3 +12,11 @@ dashboard.html
 alerts/
 archive_sample/
 archive/
+free_archive/
+exam_prices/
+
+*.json
+*.lock
+*.csv
+logs/
+publish_to_github.cmd

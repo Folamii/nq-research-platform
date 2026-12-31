@@ -32,13 +32,13 @@ def minutes_in_window(start, end):
 def run_orb(bars, stop_points=50, cost_points=1.0,
             range_start="09:30", range_end="09:59",
             watch_start="10:00", watch_end="11:00",
-            require_complete=True):
+            require_complete=True, stop_range_fraction=None):
     """Test the opening range breakout on every day. Returns one row per day."""
     # A stop of None means "no stop": we use a distance too big to ever hit.
     if stop_points is None:
-        stop_distance = 1000000
+        base_stop = 1000000
     else:
-        stop_distance = stop_points
+        base_stop = stop_points
 
     # How many bars each window must have to count as complete
     needed_open = round(minutes_in_window(range_start, range_end) * COMPLETENESS)
@@ -53,7 +53,7 @@ def run_orb(bars, stop_points=50, cost_points=1.0,
         if opening.empty and watch.empty:
             continue    # no session in these windows (weekend or holiday)
 
-        # NEW: label mornings with too few bars instead of trading on partial data
+        # Label mornings with too few bars instead of trading on partial data
         too_few = len(opening) < needed_open or len(watch) < needed_watch
         if require_complete and too_few:
             results.append({
@@ -70,6 +70,12 @@ def run_orb(bars, stop_points=50, cost_points=1.0,
 
         range_high = opening["High"].max()
         range_low = opening["Low"].min()
+
+        # A stop sized as a share of this morning's opening range, if requested
+        if stop_range_fraction is not None:
+            stop_distance = stop_range_fraction * (range_high - range_low)
+        else:
+            stop_distance = base_stop
 
         # Find the first breakout
         side = "none"

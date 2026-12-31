@@ -55,6 +55,32 @@ broker's OWN site and write the date you checked. Third-party numbers can be sta
   Prop-firm accounts cannot use the API.
 - CHECK all of these on Tradovate's own "API Access" article.
 
+## Update 2026-12-23: read on the brokers' own pages
+
+### tastytrade (new, and the best place to practice orders)
+- Has a free practice copy of its system ("sandbox") that takes futures orders from code. Its sign-up tool makes a
+  pretend user and a pretend funded account. The page doesn't mention needing a real account.
+- Wiped every 24 hours. Quote snapshots don't work there. Futures fills and stop orders are not confirmed, so test them first.
+- Use: checking that orders are sent, changed and cancelled correctly. Not for judging profit.
+- Sources: developer.tastytrade.com/docs/sandbox and tastytrade.com/api
+
+### Tradovate
+- CONFIRMED: API needs a live account with at least $1,000, plus the $25/month API add-on. Prop-firm accounts can't use it.
+- CORRECTION: the free simulated trading is a two-week trial. After that, trading needs a funded live account.
+- Still to check: whether the separate CME data license applies.
+- Sources: support.tradovate.com, "Tradovate API Access" and "Free Trial of Tradovate"
+
+### NinjaTrader
+- Has an official connection for AI assistants, with separate Demo and Live addresses. Its documents call it a beta.
+- The page doesn't say whether Demo needs a funded account. CHECK before relying on it.
+- Source: docs.ninjatrader.com/mcp
+
+### Interactive Brokers
+- Live prices need a funded account: $500, plus the data fee. CME top-of-book is listed at $1.55/month for non-professionals.
+- Source: interactivebrokers.com, market data pricing and API requirements
+
+None of this changes the decision rules at the bottom. Nothing needs to be opened or funded today.
+
 ## Comparison (fill in from each broker's own pages)
 
 | Question                      | IBKR | TradeStation | Tradovate |
