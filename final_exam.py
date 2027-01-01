@@ -83,8 +83,8 @@ def show(r, say=print):
     for n, ok in r["marks"].items():
         say(f"   {'PASS' if ok else 'FAIL'}  {n}")
     say(f"\n   Without its best 5% of trades {r['without_best']:+.1f}%. Worst losing stretch {r['worst_stretch']}%, worst night {r['worst_night']}%, deepest dip {r['deepest_dip']}%.")
-    say("\n" + ("IT PASSED. The next step is practice trading, not real money. Bring this to Claude." if r["passed"]
-                else "IT DID NOT PASS. The rule is dropped, as written in archive_test_plan.md. Bring this to Claude."))
+    say("\n" + ("IT PASSED. The next step is practice trading, not real money." if r["passed"]
+                else "IT DID NOT PASS. The rule is dropped, as written in archive_test_plan.md."))
 
 
 def exam(say=print):

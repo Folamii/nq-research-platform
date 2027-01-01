@@ -56,7 +56,7 @@ Ideas 1, 3 and 4 lost. None passes. Details in research_log.md. The rules above 
 These four years have now been seen, so only 2008 to 2015 still counts as a fresh look for these ideas.
 
 ## Free test of idea 2 on June 2010 to 2015 (marks written 2026-12-23, before seeing any of those prices)
-Kennedy asked for a free source instead of the $79 archive. Databento sells the official CME prices and gives new
+A free source was used instead of a $79 archive. Databento sells the official CME prices and gives new
 accounts free credit. It starts in June 2010, so 2008 and 2009 are not covered. Run: python free_test.py
 Idea 2 exactly as written, 1 point of cost, first day of each new contract left out. It must pass all four:
 1. Makes money in total.

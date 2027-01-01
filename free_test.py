@@ -48,7 +48,7 @@ def download(client=None, ask=input, say=print):
             say("Installing Databento's own download tool first. This takes about a minute...")
             done = subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "databento==0.94.0"])
             if done.returncode:
-                say("The install didn't work. Send Claude a picture of this window.")
+                say("The install didn't work. Try: pip install databento")
                 return False
             import databento
         key = getpass.getpass("Paste your Databento key and press Enter (nothing will show as you paste): ").strip()
@@ -65,7 +65,7 @@ def download(client=None, ask=input, say=print):
         return False
     say(f"\nDatabento's price for these prices: ${price:.2f}. Free credit is used first, if your account has enough left.")
     if price > MOST:
-        say(f"That is more than ${MOST:.0f}, so this program won't buy it. Tell Claude.")
+        say(f"That is more than ${MOST:.0f}, so this program won't buy it.")
         return False
     say("Check that your free credit on their billing page covers it. Anything above your credit is charged to you.")
     if ask("Type yes to download, or anything else to stop: ").strip().lower() != "yes":
@@ -136,8 +136,8 @@ def test(say=print):
         else:
             say(f"   For information only, at 0.6 points of cost: {by.sum():+.1f}%")
     ideas.COST = 1.0
-    say("\n" + ("All four passed. That's encouraging, not proof. Bring this to Claude." if all(result.values())
-                else "It did not pass. That is a real answer. Bring this to Claude before changing anything."))
+    say("\n" + ("All four passed. That's encouraging, not proof." if all(result.values())
+                else "It did not pass. That is a real answer. Don't change the rule and run it again."))
     return result
 
 

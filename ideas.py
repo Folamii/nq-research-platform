@@ -212,7 +212,7 @@ def main(folder=a.FOLDER, save="ideas_results.csv"):
     pd.DataFrame(rows).to_csv(save, index=False)
     winners = [r["idea"] for r in rows if r["pass"]]
     print("\nPassed:", ", ".join(winners) if winners else "none. That is a real answer, not a broken test.")
-    print("Next: bring this to Claude. Pick at most one rule and write it in archive_test_plan.md BEFORE using the one check.")
+    print("Next: pick at most one rule and write it in archive_test_plan.md BEFORE using the one check.")
     return rows
 
 
